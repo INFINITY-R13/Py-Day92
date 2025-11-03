@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Color Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Image Color Analyzer</h1>
+        <p class="subtitle">Upload an image to find its most common colors</p>
+        
+        <div class="upload-section">
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="file-input-wrapper">
+                    <input type="file" id="imageInput" name="image" accept="image/*" required>
+                    <label for="imageInput" class="file-label">
+                        <span id="fileName">Choose an image...</span>
+                    </label>
+                </div>
+                
+                <div class="options">
+                    <label for="numColors">Number of colors:</label>
+                    <input type="number" id="numColors" name="num_colors" value="10" min="1" max="20">
+                </div>
+                
+                <button type="submit" class="analyze-btn">Analyze Colors</button>
+            </form>
+        </div>
+        
+        <div id="preview" class="preview-section" style="display: none;">
+            <h2>Uploaded Image</h2>
+            <img id="previewImage" alt="Preview">
+        </div>
+        
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing colors...</p>
+        </div>
+        
+        <div id="results" class="results-section" style="display: none;">
+            <h2>Most Common Colors</h2>
+            <div id="colorGrid" class="color-grid"></div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
